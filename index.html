@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071210">
+<meta name="description" content="Un pequeño regalo digital para la promoción de 2.º DAW del IES Alixar.">
+<title>Alixar· Christmas Edition</title>
+<link rel="stylesheet" href="style.css">
+<script src="records.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="brand"><div class="brand-icon">&lt;/&gt;</div><div><strong>ALIXAR<span>_</span></strong><small>IES ALIXAR · 2.º DAW</small></div></div>
+  <button id="sound" class="sound" type="button" aria-pressed="false" aria-label="Activar sonido"><span id="soundIcon">♩</span><span id="soundLabel">Sonido: off</span></button>
+</header>
+<main>
+<section id="loginScene" class="scene">
+  <div class="hero">
+    <div class="gift-stage" aria-hidden="true">
+      <div class="halo one"></div><div class="halo two"></div><div class="halo three"></div>
+      <div class="star s1">✦</div><div class="star s2">✧</div><div class="star s3">✦</div><div class="star s4">✧</div>
+      <div class="gift-model">
+        <div class="bow b1"></div><div class="bow b2"></div><div class="bow-knot"></div>
+        <div class="lid"><div class="lid-top"></div><div class="lid-front"></div><div class="lid-right"></div></div>
+        <div class="gift-body"><div class="gift-left"></div><div class="gift-right"></div><div class="gift-front"><span>&lt;/&gt;</span></div></div>
+      </div>
+      <div class="platform"></div><div class="platform-light"></div>
+    </div>
+    <div class="eyebrow"><span class="pulse-dot"></span> TRANSMISIÓN NAVIDEÑA · 2026</div>
+    <h1>Christmas<span>Edition<span class="cursor">_</span></span></h1>
+    <p>Un pequeño regalo. Para quienes están construyendo su futuro, línea a línea de código perfecto.</p>
+  </div>
+  <div class="terminal">
+    <div class="terminal-bar"><div class="dots"><i></i><i></i><i></i></div><span>christmas.exe</span><span class="lock-tag"> CERRADO</span></div>
+    <div class="terminal-content">
+      <div class="console"><div><span>~/alixar</span> $ iniciar_navidad</div><div id="typed" class="typed">Esperando tu código de acceso...</div></div>
+      <form id="codeForm">
+      <label for="code">Tu código secreto</label>
+      <div class="code-field"><span>&gt;</span><input id="code" name="code" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Pega tu código aquí" maxlength="80" required></div>
+      <div id="error" class="error" role="alert"></div>
+      <button class="primary" type="submit"><span>Desbloquear mi regalo</span><span class="key-icon">↵</span></button>
+      </form>
+      <div class="note"><span>✦</span> Cada código guarda una sorpresa diferente.</div>
+    </div>
+  </div>
+</section>
+<section id="unlockScene" class="scene center" hidden>
+  <div class="scanner" aria-hidden="true"><div class="scan-ring"></div><div class="scan-ring ring2"></div><div class="scan-icon">⌘</div></div>
+  <div class="eyebrow" id="unlockLabel">ACCESO CONCEDIDO</div>
+  <h2>Descifrando tu sorpresa<span class="cursor">_</span></h2>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div id="progressText" role="status" aria-live="polite">Iniciando protocolo navideño…</div>
+</section>
+<section id="giftScene" class="scene center" hidden>
+  <div class="eyebrow"><span class="pulse-dot"></span> TRANSMISIÓN RECIBIDA</div>
+  <h2>Hay algo para ti.</h2>
+  <p>El regalo ya es tuyo. Solo queda abrirlo.</p>
+  <button type="button" class="open-gift" id="openGift" aria-label="Abrir mi regalo">
+    <div class="gift-stage" aria-hidden="true"><div class="halo one"></div><div class="halo two"></div><div class="star s1">✦</div><div class="star s2">✧</div><div class="star s3">✦</div><div class="star s4">✧</div>
+    <div class="gift-model"><div class="bow b1"></div><div class="bow b2"></div><div class="bow-knot"></div><div class="lid"><div class="lid-top"></div><div class="lid-front"></div><div class="lid-right"></div></div><div class="gift-body"><div class="gift-left"></div><div class="gift-right"></div><div class="gift-front"><span>&lt;/&gt;</span></div></div></div><div class="platform"></div><div class="platform-light"></div></div>
+  </button>
+  <button id="openAction" type="button" class="primary wide">Abrir mi regalo 🎁</button>
+</section>
+<section id="resultScene" class="scene result" hidden>
+  <div class="eyebrow celebrate"><span>✦</span> LOGRO DESBLOQUEADO <span>✦</span></div>
+  <div class="result-card">
+    <div class="award-art"><div class="badge-orbit"></div><div class="award-icon" id="awardIcon">✦</div><span class="award-star">✧</span></div>
+    <div class="award-kicker">RECONOCIMIENTO NAVIDEÑO</div>
+    <h2 id="awardTitle"></h2>
+    <div class="thin-line"></div>
+    <h3 id="greeting">Para ti....</h3>
+    <p id="personalMessage"></p>
+    <p>Que 2027 venga cargado de nuevos retos, ilusión y muchos motivos para sentirte orgulloso de tu camino.</p>
+    <div class="signature"><strong>¡Feliz Navidad!</strong><span>Un abrazo, Mónica.</span></div>
+    <div class="card-foot">2.º DAW · IES ALIXAR <span>2026 / 2027</span></div>
+  </div>
+  <div class="actions"><button id="download" type="button" class="primary"><span>Guardar mi tarjeta</span><span>↓</span></button><button id="restart" class="secondary" type="button">Volver al inicio</button></div>
+  <p class="download-status" id="downloadStatus" role="status"></p>
+</section>
+</main>
+<footer><span>HECHO CON <b>♥</b> PARA 2.º DAW</span></footer>
+</body></html>
