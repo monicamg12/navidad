@@ -1,10 +1,10 @@
 "use strict";
 const $=id=>document.getElementById(id);
-const scenes=["loginScene","unlockScene","giftScene","resultScene"];
+const scenes=["loginScene","unlockScene","giftScene","resultScene","wishesScene"];
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sleep=ms=>new Promise(r=>setTimeout(r,reduced?Math.min(ms,60):ms));
 let current=null,busy=false,soundOn=false,ac;
-function scene(id){for(const s of scenes) $(s).hidden=s!==id;window.scrollTo({top:0,behavior:"instant"});}
+function scene(id){for(const s of scenes) $(s).hidden=s!==id;window.scrollTo({top:0,behavior:"instant"});if(id!=="wishesScene")window.AlixarWishes?.close();}
 const typing="Protocolo de Navidad cargado. Esperando tu código de acceso...";
 async function type(){if(reduced){$("typed").textContent=typing;return;} $("typed").textContent="";for(const ch of typing){$("typed").textContent+=ch;await sleep(23);}}
 type();
@@ -28,8 +28,11 @@ $("code").addEventListener("input",()=>{$("error").textContent="";});
 $("codeForm").addEventListener("submit",async e=>{
  e.preventDefault();if(busy)return;busy=true;
  try{
-  current=await getRecord($("code").value.trim());
+  const code=$("code").value.trim();
+  current=await getRecord(code);
   if(!current){$("error").textContent="Código no válido. Comprueba los caracteres e inténtalo de nuevo.";$("code").focus();const f=document.querySelector(".code-field");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");return;}
+  try{await window.AlixarWishes?.authenticate(code);}catch{window.AlixarWishes?.logout();}
+  $("code").value="";
   chime([392,523,659]);scene("unlockScene");
   $("progressBar").style.width="0%";
   const steps=[["Verificando código…",18],["Descifrando felicitación…",49],["Preparando tu regalo…",82],["¡Regalo listo!",100]];
@@ -43,7 +46,7 @@ async function openGift(){
  scene("resultScene");burst(170);button.classList.remove("opening");$("download").focus({preventScroll:true});busy=false;
 }
 $("openGift").addEventListener("click",openGift);$("openAction").addEventListener("click",openGift);
-$("restart").addEventListener("click",()=>{current=null;$("codeForm").reset();$("error").textContent="";$("downloadStatus").textContent="";scene("loginScene");$("code").focus({preventScroll:true});});
+$("restart").addEventListener("click",()=>{current=null;window.AlixarWishes?.logout();$("codeForm").reset();$("error").textContent="";$("downloadStatus").textContent="";scene("loginScene");$("code").focus({preventScroll:true});});
 function textLines(ctx,text,maxWidth){
  const result=[];
  for(const paragraph of String(text).split(/\n/)){
@@ -81,3 +84,10 @@ function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight
 function burst(n){if(reduced)return;const colors=["#9affbe","#37ef91","#ffd581","#ecfff2","#ff888e"];for(let i=0;i<n;i++){const angle=Math.random()*Math.PI*2,speed=Math.random()*9+2;confetti.push({x:W/2,y:H*.37,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-4,r:3+Math.random()*5,color:colors[i%colors.length],life:1,rot:Math.random()*7,spin:(Math.random()-.5)*.23});}}
 function frame(){ctx.clearRect(0,0,W,H);for(const p of snow){ctx.fillStyle="rgba(176,255,215,"+p.alpha+")";ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();if(!reduced){p.y+=p.v;p.x+=Math.sin(p.phase+p.y*.012)*.25;if(p.y>H+4){p.y=-4;p.x=Math.random()*W;}}}for(const p of confetti){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.vx*=.994;p.life-=.009;p.rot+=p.spin;ctx.save();ctx.globalAlpha=Math.max(0,p.life);ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.color;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.65);ctx.restore();}confetti=confetti.filter(p=>p.life>0&&p.y<H+30);if(!reduced)requestAnimationFrame(frame);}
 resize();addEventListener("resize",()=>{resize();if(reduced)frame();});frame();
+
+// Abrir el muro sin interferir con el regalo ya descifrado.
+function showWishes(){scene("wishesScene");window.AlixarWishes.open();$("wishBack").focus({preventScroll:true});}
+$("wallFromLogin").addEventListener("click",showWishes);
+$("wallFromGift").addEventListener("click",showWishes);
+$("wishBack").addEventListener("click",()=>scene(current?"resultScene":"loginScene"));
+$("wishSignIn").addEventListener("click",()=>{current=null;window.AlixarWishes.logout();scene("loginScene");$("code").focus({preventScroll:true});});
