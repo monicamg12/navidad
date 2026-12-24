@@ -6,11 +6,13 @@
 <meta name="theme-color" content="#071210">
 <meta name="description" content="Un pequeño regalo digital para la promoción de 2.º DAW del IES Alixar.">
 <title>Alixar · Christmas Edition</title>
+<link rel="stylesheet" href="alixar-base.css?v=20261224">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="alixar-nuevo.css?v=20261224">
 <script src="records.js" defer></script>
 <script src="supabase-config.js" defer></script>
 <script src="wishes.js" defer></script>
-<script src="app.js" defer></script>
+<script src="alixar-revision.js?v=20261224" defer></script>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -21,17 +23,11 @@
 </header>
 <main>
 <section id="loginScene" class="scene">
-  <div class="hero">
-    <div class="gift-stage" aria-hidden="true">
-      <div class="halo one"></div><div class="halo two"></div><div class="halo three"></div>
-      <div class="star s1">✦</div><div class="star s2">✧</div><div class="star s3">✦</div><div class="star s4">✧</div>
-      <div class="gift-model">
-        <div class="bow b1"></div><div class="bow b2"></div><div class="bow-knot"></div>
-        <div class="lid"><div class="lid-top"></div><div class="lid-front"></div><div class="lid-right"></div></div>
-        <div class="gift-body"><div class="gift-left"></div><div class="gift-right"></div><div class="gift-front"><span>&lt;/&gt;</span></div></div>
-      </div>
-      <div class="platform"></div><div class="platform-light"></div>
-    </div>
+  <div class="christmas-art">
+    <img src="arbol_programacion.png" width="1122" height="1402" alt="Felices Fiestas, Alixar Devs 2.º DAW. Árbol navideño de programación cliente con circuitos, JavaScript, TypeScript, Angular, HTML, CSS, DOM, eventos y API." fetchpriority="high">
+  </div>
+  <div class="login-column">
+    <div class="hero login-intro">
     <div class="eyebrow"><span class="pulse-dot"></span> TRANSMISIÓN NAVIDEÑA · 2026</div>
     <h1>Christmas<span>Edition<span class="cursor">_</span></span></h1>
     <p>Un pequeño regalo. Para quienes están construyendo su futuro, con líneas perfectas de código, aunque poco depuradas 😜.</p>
@@ -42,13 +38,14 @@
       <div class="console"><div><span>~/alixar</span> $ iniciar_navidad</div><div id="typed" class="typed">Esperando tu código de acceso...</div></div>
       <form id="codeForm">
       <label for="code">Tu código secreto</label>
-      <div class="code-field"><span>&gt;</span><input id="code" name="code" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Pega tu código aquí" maxlength="80" required></div>
-      <div id="error" class="error" role="alert"></div>
-      <button class="primary" type="submit"><span>Desbloquear mi regalo</span><span class="key-icon">↵</span></button>
+      <div class="code-field"><span>&gt;</span><input id="code" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Pega tu código aquí" maxlength="80" required></div>
+      <div id="error" class="error" role="alert">Cargando la aplicación…</div>
+      <button id="unlockButton" class="primary" type="submit" disabled><span>Desbloquear mi regalo</span><span class="key-icon">↵</span></button>
       </form>
       <div class="note"><span>✦</span> Cada código guarda una sorpresa diferente.</div>
       <button id="wallFromLogin" class="secondary wall-link" type="button">✦ Ver el árbol de los deseos</button>
     </div>
+  </div>
   </div>
 </section>
 <section id="unlockScene" class="scene center" hidden>
@@ -83,6 +80,22 @@
   </div>
   <div class="actions"><button id="download" type="button" class="primary"><span>Guardar mi tarjeta</span><span>↓</span></button><button id="restart" class="secondary" type="button">Volver al inicio</button></div>
   <p class="download-status" id="downloadStatus" role="status"></p>
+  <section id="challengePanel" class="challenge-panel" hidden aria-labelledby="challengeHeading">
+    <div class="challenge-top"><div class="challenge-icon" aria-hidden="true">&lt;/&gt;</div><div><div class="challenge-kicker">CHRISTMAS DEBUG CHALLENGE</div><h3 id="challengeHeading">Encuentra el bug</h3></div></div>
+    <div id="challengeLoading" role="status" aria-live="polite"></div>
+    <button id="challengeRetry" type="button" class="secondary challenge-retry" hidden>Volver a cargar el reto</button>
+    <div id="challengeContent" hidden>
+      <p class="challenge-question" id="challengeQuestion"></p>
+      <div class="challenge-terminal"><div class="challenge-terminal-bar"><span class="challenge-dot"></span><span>reto.js</span><span>JavaScript</span></div><pre><code id="challengeCode"></code></pre></div>
+      <form id="challengeForm">
+        <label for="challengeAnswer">¿Cómo lo solucionarías?</label>
+        <textarea id="challengeAnswer" rows="4" maxlength="800" required placeholder="Escribe tu solución o explica el error…"></textarea>
+        <div class="challenge-answer-meta"><span>Solo Mónica podrá leer tu respuesta.</span><span id="challengeCount">0 / 800</span></div>
+        <button id="challengeSend" type="submit" class="primary">Enviar solución</button>
+        <p id="challengeStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
   <div class="wish-invitation"><div class="wish-invite-icon">✦</div><div><h3>Un deseo para 2027</h3><p>Escribe tu deseo y haz que brille en nuestro árbol.</p></div><button id="wallFromGift" class="primary" type="button">Pide un deseo</button></div>
 </section>
 <section id="wishesScene" class="scene wishes-scene" hidden>
@@ -94,7 +107,7 @@
       <p class="tree-caption"><strong id="wishCount">0</strong> deseos publicados</p>
     </div>
     <div class="wish-compose">
-      <div id="wishGuest"><h3>Haz brillar tu estrella</h3><p>Entra con tu código personal para escribir un deseo.</p><button class="primary" id="wishSignIn" type="button">Introducir mi código</button></div>
+      <div id="wishGuest"><h3>Haz brillar tu estrella</h3><p>Entra con tu código personal para escribir un deseo. Las felicitaciones y los deseos son independientes.</p><button class="primary" id="wishSignIn" type="button">Introducir mi código</button></div>
       <form id="wishForm" hidden>
         <h3>Pide un deseo</h3><p>Para 2027, para la clase, para tus compañeros o profesores. Se publicará solo cuando Mónica lo de como válido.</p>
         <label for="wishText">Tu deseo</label>
@@ -112,4 +125,12 @@
 </section>
 </main>
 <footer><span>HECHO CON <b>♥</b> PARA 2.º DAW-m</span></footer>
+<noscript><p class="boot-message">Activa JavaScript para poder abrir tu regalo.</p></noscript>
+<script>
+window.addEventListener("load", function () {
+  if (!window.AlixarReady) {
+    document.getElementById("error").textContent = "No se ha cargado alixar-revision.js. Comprueba que has subido todos los archivos de WEB_PUBLICA a la misma carpeta que index.html.";
+  }
+});
+</script>
 </body></html>
