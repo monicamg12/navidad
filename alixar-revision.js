@@ -1,6 +1,4 @@
-/* ALIXAR — actualización del 24/12/2026.
-   Incluye el componente de deseos de reserva, los retos y el controlador de la web.
-   No contiene códigos ni felicitaciones privadas. */
+
 "use strict";
 (() => {
   if (window.AlixarWishes) return;
@@ -318,7 +316,7 @@ $("codeForm").addEventListener("submit",async e=>{
 });
 async function openGift(){
  if(busy||!current)return;busy=true;const button=$("openGift");button.classList.add("opening");chime([523,659,784,1047],.13);burst(150);await sleep(840);
- $("awardIcon").textContent=current.icon;$("awardTitle").textContent=current.title;$("greeting").textContent=current.name?""+current.name+".":"Para ti, futuro dev.";$("personalMessage").textContent=current.message;
+ $("awardIcon").textContent=current.icon;$("awardTitle").textContent=current.title;$("greeting").textContent=current.name?""+current.name+".":"";$("personalMessage").textContent=current.message;
  scene("resultScene");burst(170);button.classList.remove("opening");$("download").focus({preventScroll:true});busy=false;
 }
 $("openGift").addEventListener("click",openGift);$("openAction").addEventListener("click",openGift);
@@ -341,7 +339,7 @@ function wrapText(ctx,text,x,y,maxWidth,lineHeight){for(const line of textLines(
 $("download").addEventListener("click",()=>{
  if(!current)return;
  const c=document.createElement("canvas");c.width=1080;c.height=1350;const g=c.getContext("2d");
- const heading=current.name?"Para ti, "+current.name+".":"Para ti, futuro dev.";
+ const heading=current.name?""+current.name+".":"";
  const closing="Que 2027 venga cargado de nuevos retos, ilusión y muchos motivos para sentirte orgulloso de tu camino.";
  g.font="bold 64px system-ui";let total=464+textLines(g,current.title,880).length*73+34+65;
  g.font="bold 37px system-ui";total+=textLines(g,heading,880).length*48+17;
