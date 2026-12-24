@@ -318,7 +318,7 @@ $("codeForm").addEventListener("submit",async e=>{
 });
 async function openGift(){
  if(busy||!current)return;busy=true;const button=$("openGift");button.classList.add("opening");chime([523,659,784,1047],.13);burst(150);await sleep(840);
- $("awardIcon").textContent=current.icon;$("awardTitle").textContent=current.title;$("greeting").textContent=current.name?"Para ti, "+current.name+".":"Para ti, futuro dev.";$("personalMessage").textContent=current.message;
+ $("awardIcon").textContent=current.icon;$("awardTitle").textContent=current.title;$("greeting").textContent=current.name?""+current.name+".":"Para ti, futuro dev.";$("personalMessage").textContent=current.message;
  scene("resultScene");burst(170);button.classList.remove("opening");$("download").focus({preventScroll:true});busy=false;
 }
 $("openGift").addEventListener("click",openGift);$("openAction").addEventListener("click",openGift);
